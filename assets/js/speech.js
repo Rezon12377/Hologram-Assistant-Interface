@@ -32,7 +32,7 @@ function setupSpeechRecognition() {
     recognition.onresult = (event) => {
         const transcript = event.results[event.results.length - 1][0].transcript.trim();
         console.log('Transcript:', transcript);
-        triggerEvent('aura_state.process_voice_input', transcript);
+        triggerEvent('aura_state.process_voice_input', {transcript: transcript});
     };
 
     recognition.onerror = (event) => {
