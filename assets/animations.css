@@ -1,0 +1,292 @@
+/* Keyframes for the background circuit lines */
+@keyframes move-lines {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+.circuit-bg {
+  background-color: #020617;
+  background-image: linear-gradient(rgba(0, 191, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 191, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: move-lines 10s linear infinite;
+}
+
+/* New 3D Robot Styles */
+.robot-container {
+  --glow-color: theme(colors.cyan.400);
+  --glow-color-rgb: 22, 163, 74;
+
+  position: relative;
+  width: 300px;
+  height: 400px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out;
+}
+
+.robot-container * {
+  position: absolute;
+  transform-style: preserve-3d;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(0, 0, 0, 0.1) 60%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.robot-head {
+  width: 80px;
+  height: 90px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 20px 20px 8px 8px;
+}
+.robot-face-plate {
+  width: 80%;
+  height: 60%;
+  top: 20%;
+  left: 10%;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+.robot-eye {
+  width: 10px;
+  height: 10px;
+  top: 45%;
+  border-radius: 50%;
+  background: var(--glow-color);
+  box-shadow: 0 0 10px var(--glow-color);
+  transition: all 0.3s;
+}
+.robot-eye.left {
+  left: 30%;
+}
+.robot-eye.right {
+  right: 30%;
+}
+
+.robot-neck {
+  width: 30px;
+  height: 20px;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.robot-torso {
+  width: 150px;
+  height: 160px;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 15px;
+}
+
+.robot-chest-main {
+  width: 100%;
+  height: 100%;
+}
+
+.robot-core {
+  width: 50px;
+  height: 50px;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+}
+.robot-core-glow-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--glow-color);
+  box-shadow: 0 0 20px 5px var(--glow-color);
+  transition: all 0.3s;
+}
+.robot-core-glow-outer {
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+  opacity: 0.3;
+  animation: core-pulse 3s infinite ease-in-out;
+}
+
+.robot-arm {
+  width: 40px;
+  height: 200px;
+  top: 115px;
+  transition: transform 0.5s ease-in-out;
+}
+.robot-arm.left {
+  left: 15px;
+  transform-origin: top center;
+}
+.robot-arm.right {
+  right: 15px;
+  transform-origin: top center;
+}
+
+.robot-shoulder {
+  width: 50px;
+  height: 50px;
+  top: -10px;
+  left: -5px;
+  border-radius: 50%;
+}
+.robot-upper-arm {
+  width: 100%;
+  height: 80px;
+  top: 30px;
+  left: 0;
+  border-radius: 8px;
+}
+.robot-elbow {
+  width: 44px;
+  height: 20px;
+  top: 110px;
+  left: -2px;
+  border-radius: 5px;
+}
+.robot-forearm {
+  width: 36px;
+  height: 90px;
+  top: 130px;
+  left: 2px;
+  border-radius: 8px;
+}
+.robot-hand {
+  width: 40px;
+  height: 40px;
+  top: 220px;
+  left: 0;
+  border-radius: 5px;
+}
+
+/* Animations */
+@keyframes core-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes idle-anim {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes speaking-anim {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes rays-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* State-based Animations */
+.animate-idle {
+  animation: idle-anim 4s ease-in-out infinite;
+}
+
+.animate-listening .robot-core-glow-inner {
+  transform: scale(1.2);
+}
+.animate-listening .robot-eye {
+  box-shadow: 0 0 20px 5px var(--glow-color);
+}
+
+.animate-thinking .robot-arm.left {
+  transform: rotate(20deg) translate(15px, -5px);
+}
+.animate-thinking .robot-arm.right {
+  transform: rotate(-20deg) translate(-15px, -5px);
+}
+.animate-thinking .light-rays {
+  display: block;
+}
+
+
+.animate-speaking {
+  animation: speaking-anim 1s ease-in-out infinite;
+}
+.animate-speaking .robot-arm.left {
+  transform: rotate(45deg) translate(30px, 20px);
+}
+.animate-speaking .robot-arm.right {
+  transform: rotate(-45deg) translate(-30px, 20px);
+}
+.animate-speaking .robot-core-glow-inner {
+  box-shadow: 0 0 40px 15px var(--glow-color);
+}
+
+/* Light Rays */
+.light-rays {
+  position: absolute;
+  top: 135px;
+  left: 50%;
+  width: 1px; 
+  height: 1px;
+  transform: translateX(-50%);
+  display: none;
+  animation: rays-rotate 20s linear infinite;
+}
+
+.ray {
+  position: absolute;
+  width: 2px;
+  height: 400px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top, var(--glow-color), transparent);
+  opacity: 0.4;
+  transform-origin: bottom center;
+}
+.ray-1 { transform: rotate(0deg); }
+.ray-2 { transform: rotate(45deg); }
+.ray-3 { transform: rotate(90deg); }
+.ray-4 { transform: rotate(135deg); }
+.ray-5 { transform: rotate(180deg); }
+.ray-6 { transform: rotate(225deg); }
+.ray-7 { transform: rotate(270deg); }
+.ray-8 { transform: rotate(315deg); }
+
+
+/* Glow/Coloring */
+.glow-idle {
+  --glow-color: theme(colors.cyan.400);
+}
+.glow-listening {
+  --glow-color: theme(colors.sky.400);
+}
+.glow-thinking {
+  --glow-color: theme(colors.indigo.400);
+}
+.glow-speaking {
+  --glow-color: theme(colors.white);
+}
+.glow-error {
+  --glow-color: theme(colors.red.500);
+}
+
+#robot-body.robot-container {
+    filter: drop-shadow(0 0 20px var(--glow-color));
+}
+
+.bg-green-400 { background-color: theme(colors.cyan.400);}
+.bg-yellow-400 { background-color: theme(colors.sky.400);}
+.bg-indigo-400 { background-color: theme(colors.indigo.400);}
+.bg-cyan-300 { background-color: theme(colors.white);}
